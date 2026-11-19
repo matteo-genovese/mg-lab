@@ -27,7 +27,7 @@ access: "" {
   direction: right
   class: group
   admin: "Administrator" {class: actor; width: 260; height: 56}
-  tailnet: "Tailscale · admin plane\nFour logical host peers" {class: overlay; width: 400; height: 110}
+  tailnet: "Tailscale · admin plane\nSix logical host peers" {class: overlay; width: 400; height: 110}
   admin -> tailnet: {class: private}
 }
 vps: "PRODUCTION · PUBLIC VPS" {
@@ -37,6 +37,11 @@ vps: "PRODUCTION · PUBLIC VPS" {
 home: "HOME" {
   class: group
   node: "mg-home-01\nPi-hole · local DNS\nLocal services" {class: host; width: 320; height: 125}
+  work: "mg-home-03\nBatch workstation\nOn demand · no data of record" {class: host; width: 320; height: 125}
+}
+home2: "SECOND HOUSEHOLD" {
+  class: group
+  node2: "mg-home-02\nSecond resolver\nOffsite copy" {class: host; width: 320; height: 125}
 }
 cloud: "CLOUD · MICRO VMs" {
   class: group
@@ -48,6 +53,8 @@ users -> home.node: "Local DNS" {class: local}
 # Arrowless peer links: ELK direction is a layout constraint.
 access.tailnet -> vps.prod: {class: private; target-arrowhead.shape: none}
 access.tailnet -> home.node: {class: private; target-arrowhead.shape: none}
+access.tailnet -> home.work: {class: private; target-arrowhead.shape: none}
+access.tailnet -> home2.node2: {class: private; target-arrowhead.shape: none}
 access.tailnet -> cloud.mgmt: {class: private; target-arrowhead.shape: none}
 access.tailnet -> cloud.mon: {class: private; target-arrowhead.shape: none}
 legend: "Blue → public apps · Slate → local DNS · Teal ┄ admin peers\nPurple management · Green monitoring · Logical links only" {

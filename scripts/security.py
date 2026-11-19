@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = 'docs/public-review.json'
 LOCAL_ONLY = {'.git', '.aws', '.agents', '.codex', '.ssh', '__pycache__', '.venv'}
 LOCAL_CACHES = {'__pycache__', '.venv'}
-HOSTS = {'mg-home-01', 'mg-prod-01', 'mg-mgmt-01', 'mg-mon-01',
+HOSTS = {'mg-home-01', 'mg-home-02', 'mg-home-03', 'mg-prod-01', 'mg-mgmt-01', 'mg-mon-01',
          'mg-prod-02', 'mg-logs-01'}
 # Patterns name categories without embedding example secrets or private names.
 RULES = {

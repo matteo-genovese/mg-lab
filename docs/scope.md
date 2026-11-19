@@ -1,12 +1,16 @@
 # Architecture scope and provenance
 
-This portfolio documents four hosts: mg-home-01 (home mini PC), mg-prod-01 (production VPS), and mg-mgmt-01 / mg-mon-01 (management and monitoring micro VMs). Home, the public VPS and the cloud nodes are three placement contexts.
+This portfolio documents six hosts: mg-home-01 (home mini PC), mg-prod-01 (production VPS), mg-mgmt-01 / mg-mon-01 (management and monitoring micro VMs), mg-home-02 (a reused laptop at a second household), and mg-home-03 (an on-demand batch workstation in the same household as the home node). A home household with two hosts, the second household, the public VPS and the cloud nodes are four placement contexts.
 
-Documentation is current to **2026-10-19**. Container counts are not published here: a dated figure would be stale within days and carries no architectural information. Containers are not Portainer endpoints.
+**Added, 2026-11-15:** mg-home-02 is the first host placed for a second physical site rather than for compute. It carries the offsite copy of the home node's configuration and service data, and a second resolver for the private administration plane, on consumer hardware with no battery, no out-of-band console and no spare disks. The decision is documented as a placement and accepted-limits statement, not as a recovery guarantee.
+
+**Added, 2026-11-19:** mg-home-03 is the estate's only host built for capacity rather than for a role. It renders, transcodes and transcribes on demand, it is switched off when there is no work, and nothing in the estate depends on it being up. The accepted limit is deliberate: it holds no data of record, no backup chain covers it, and a project kept only on that disk is lost with the disk. The same 983-frame 1080p render took 2 min 30 s on the four-vCPU home node and 34.8 s on this workstation, which is the reason a machine without a role earns a place: the cost is electricity while it runs, not operations while it idles.
+
+Documentation is current to **2026-11-19** for host scope and placement. Container counts are not published here: a dated figure would be stale within days and carries no architectural information. Containers are not Portainer endpoints.
 
 The supplied source observations were taken on **2026-10-11 at 21:16/21:17 UTC**, or **23:16/23:17 CEST** that same day. They establish software placement and configuration, including Portainer Server and Beszel Hub on management, Uptime Kuma on monitoring, Pi-hole at home, and Backrest on production. Compose, Tailscale, separate Caddy ingress, personal services, and the backup staging/dump design also use owner-supplied architectural context; they are not fresh health measurements.
 
-The owner provided a Portainer dashboard screenshot showing all **four documented environments Up**. Its date was not independently verified, and the authenticated dashboard was not independently accessed live. This supports the observed dashboard status; it does not validate every network path, a measured SLA, or recovery. Beszel is shown as a logical telemetry relationship rather than a fully validated integration.
+The owner provided a Portainer dashboard screenshot showing every environment documented at the time — four of the six current hosts — **Up**. Its date was not independently verified, and the authenticated dashboard was not independently accessed live. This supports the observed dashboard status; it does not validate every network path, a measured SLA, or recovery. Beszel is shown as a logical telemetry relationship rather than a fully validated integration.
 
 ## Decisions supplied on 2026-10-18
 

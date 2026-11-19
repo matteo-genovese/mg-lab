@@ -4,9 +4,9 @@ Seven native D2 sources in `diagrams/src` produce nine SVGs and one hero PNG in 
 
 | Source | Purpose |
 | --- | --- |
-| infrastructure-overview | Four hosts grouped by provider/home; direct public production ingress and logical administration overlay |
+| infrastructure-overview | Six hosts grouped by provider and household; direct public production ingress and logical administration overlay |
 | network-topology | Public application path, private administration peers, local DNS; no access-policy observations |
-| management-architecture | Four Docker environments Up in the owner dashboard observation; logical Beszel telemetry |
+| management-architecture | The Docker environments documented at the time, Up in the owner dashboard observation; logical Beszel telemetry |
 | monitoring-alerting | Console, collection agents on every node, separate synthetic witness, and logical notification paths; no delivery claim |
 | services-workloads | Generic workload groups by host; detection and blocking roles have unspecified placement |
 | future-architecture | Current home console; dashed amber planned capacity and K3s experiment |

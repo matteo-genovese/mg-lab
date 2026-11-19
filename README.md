@@ -7,11 +7,11 @@
 
 A self-hosted, multi-cloud infrastructure built with Docker, Tailscale and centralized observability.
 
-**4 Nodes / 3 Placement Contexts**
+**6 Nodes / 4 Placement Contexts**
 
-Placement denotes three contexts: home mini PC, a public VPS, and cloud nodes.
+Placement denotes four contexts: a home household with two hosts, a second household, a public VPS, and cloud nodes.
 
-Production applications run on the public VPS. Management and the independent synthetic witness occupy separate cloud nodes; the observability console runs at home, with collection agents on every node.
+Production applications run on the public VPS. Management and the independent synthetic witness occupy separate cloud nodes; the observability console runs at home, with collection agents on every node. The second household holds the offsite copy and a second resolver. A batch workstation at home is powered up only when there is compute to do, and is not a service node.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/rendered/infrastructure-overview-dark.svg">
@@ -22,13 +22,13 @@ Production applications run on the public VPS. Management and the independent sy
 | --- | --- | --- |
 | Docker / Compose | Application and control-service deployment | Keeps a small estate straightforward to operate and troubleshoot |
 | Tailscale | Private administration network | Connects hosts across home and cloud placement without an application gateway |
-| Portainer | Central Docker management | Provides one management view for the four documented environments |
+| Portainer | Central Docker management | Provides one management view for the six documented hosts |
 | Beszel | Central host telemetry | Separates resource visibility from application deployment |
 | Uptime Kuma | HTTP and ping availability checks | Keeps the availability signal on a separate monitoring VM |
 | Grafana, Loki, Prometheus | Observability console | Keeps metrics, log search and alert rules in one self-hosted stack on the node with spare capacity |
 | Backrest | Backup capture mechanism | Separates data collection and snapshot capture from recovery validation |
 
-Portainer centrally manages four Docker environments over a private Tailscale network. The owner's management dashboard showed all four endpoints Up; recovery testing remains future work.
+Portainer centrally manages the six documented hosts over a private Tailscale network. The owner's management dashboard showed the environments documented at the time Up; recovery testing, and the registration of the two most recent hosts, remain future work.
 
 ## Decisions and their costs
 

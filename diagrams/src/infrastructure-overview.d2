@@ -5,7 +5,7 @@ vars: {d2-config: {layout-engine: elk; theme-id: 0}}
 **.style.border-radius: 16
 classes: {
   group: {label.near: bottom-center; style: {fill: "#f1f5f9"; stroke: "#475569"; stroke-width: 1; font-size: 26; border-radius: 20}}
-  host: {style: {fill: "#f1f5f9"; stroke: "#475569"; stroke-width: 2; font-size: 30; border-radius: 12}}
+  host: {style: {fill: "#f1f5f9"; stroke: "#475569"; stroke-width: 2; font-size: 26; border-radius: 12}}
   actor: {style: {fill: "#f1f5f9"; stroke: "#475569"; stroke-width: 1; font-size: 28; border-radius: 24}}
   control: {style: {fill: "#ede9fe"; stroke: "#7c3aed"; stroke-width: 2; font-size: 30; border-radius: 12}}
   monitor: {style: {fill: "#14532d"; stroke: "#22c55e"; stroke-width: 2; font-size: 30; border-radius: 12}}
@@ -31,21 +31,21 @@ access: "" {
 }
 vps: "PRODUCTION · PUBLIC VPS" {
   class: group
-  prod: "mg-prod-01\nProduction VPS\nCompose · app ingress" {class: host; width: 320; height: 125}
+  prod: "mg-prod-01\nProduction VPS\nCompose · app ingress" {class: host; width: 400; height: 125}
 }
 home: "HOME · CITY 1" {
   class: group
-  node: "mg-home-01\nMini PC\nPi-hole · local services" {class: host; width: 320; height: 125}
+  node: "mg-home-01\nMini PC\nPi-hole · local services" {class: host; width: 400; height: 125}
 }
 home2: "SECOND HOUSEHOLD · CITY 2" {
   class: group
-  node2: "mg-home-02\nReused laptop\nOffsite copy · second resolver" {class: host; width: 320; height: 125}
-  work: "mg-home-03\nBatch workstation\nOn demand · render · transcode" {class: host; width: 320; height: 125}
+  node2: "mg-home-02\nReused laptop\nOffsite copy · second resolver" {class: host; width: 400; height: 125}
+  work: "mg-home-03\nBatch workstation\nOn demand · render · transcode" {class: host; width: 400; height: 125}
 }
 cloud: "CLOUD · MICRO VMs" {
   class: group
-  mgmt: "mg-mgmt-01\nManagement VM\nPortainer" {class: control; width: 320; height: 125}
-  mon: "mg-mon-01\nMonitoring VM\nUptime Kuma · Beszel Hub" {class: monitor; width: 320; height: 125; style.font-color: "#ffffff"}
+  mgmt: "mg-mgmt-01\nManagement VM\nPortainer" {class: control; width: 400; height: 125}
+  mon: "mg-mon-01\nMonitoring VM\nUptime Kuma · Beszel Hub" {class: monitor; width: 400; height: 125; style.font-color: "#ffffff"}
 }
 internet -> vps.prod: "Public applications" {class: public}
 # Arrowless peer links: ELK direction is a layout constraint.

@@ -1,6 +1,6 @@
 # Architecture scope and provenance
 
-This portfolio documents six hosts: mg-home-01 (home mini PC), mg-prod-01 (production VPS), mg-mgmt-01 / mg-mon-01 (management and monitoring micro VMs), mg-home-02 (a reused laptop at a second household), and mg-home-03 (an on-demand batch workstation in the second household, alongside mg-home-02). A single home node, a second household with two hosts, the public VPS and the cloud nodes are four placement contexts.
+This portfolio documents six hosts: mg-home-01 (home mini PC in city 1), mg-prod-01 (production VPS), mg-mgmt-01 / mg-mon-01 (management and monitoring micro VMs), mg-home-02 (a reused laptop at a second household in city 2), and mg-home-03 (an on-demand batch workstation in the second household, alongside mg-home-02). A single home node in city 1, a second household with two hosts in city 2, the public VPS and the cloud nodes are four placement contexts.
 
 **Added, 2026-11-15:** mg-home-02 is the first host placed for a second physical site rather than for compute. It carries the offsite copy of the home node's configuration and service data, and a second resolver for the private administration plane, on consumer hardware with no battery, no out-of-band console and no spare disks. The decision is documented as a placement and accepted-limits statement, not as a recovery guarantee.
 

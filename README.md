@@ -9,9 +9,9 @@ A self-hosted, multi-cloud infrastructure built with Docker, Tailscale and centr
 
 **6 Nodes / 4 Placement Contexts**
 
-Placement denotes four contexts: a home node, a second household with two hosts, a public VPS, and cloud nodes.
+Placement denotes four contexts: a home node in city 1, a second household of two hosts in city 2, a public VPS, and cloud nodes.
 
-Production applications run on the public VPS. Management and the independent synthetic witness occupy separate cloud nodes; the observability console runs at home, with collection agents on every node. The second household holds the offsite copy and a second resolver. A batch workstation in that household is powered up only when there is compute to do, and is not a service node.
+Production applications run on the public VPS. Management and the independent synthetic witness occupy separate cloud nodes; the observability console runs at home, with collection agents on every node. The second household, in city 2, holds the offsite copy and a second resolver. A batch workstation in that household is powered up only when there is compute to do, and is not a service node.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="diagrams/rendered/infrastructure-overview-dark.svg">
